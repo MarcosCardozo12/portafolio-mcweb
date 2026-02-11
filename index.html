@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MC Web — Desarrollo Web Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ========== RESET & VARS ========== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0e1a;
+  --bg2:#0f1420;
+  --bg3:#151b2e;
+  --card:#1a2235;
+  --cyan:#00d4ff;
+  --cyan-dark:#0099cc;
+  --green:#00ff88;
+  --green-dark:#00cc6a;
+  --purple:#a855f7;
+  --text:#e8edf5;
+  --muted:#8a96ad;
+  --dim:#4a5568;
+  --r:12px;
+  --fd:'Orbitron',sans-serif;
+  --fb:'Manrope',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);font-weight:400;overflow-x:hidden;line-height:1.6;}
+
+/* ========== GRID OVERLAY ========== */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.02) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:1;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(0,212,255,.08) 0%,transparent 60%);pointer-events:none;z-index:2;}
+
+/* ========== NAV ========== */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,14,26,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,212,255,.15);}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--cyan),var(--green));border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:.9rem;color:#0a0e1a;font-weight:900;}
+.nav-logo-text{font-family:var(--fd);font-size:1.2rem;letter-spacing:.1em;color:var(--cyan);font-weight:700;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;transition:color .3s;font-weight:500;}
+.nav-links a:hover{color:var(--cyan);}
+
+/* ========== HERO ========== */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 48px 80px;z-index:3;}
+.hero-content{max-width:900px;}
+.hero-tag{display:inline-block;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.3);border-radius:30px;padding:8px 24px;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin-bottom:28px;font-weight:600;}
+.hero h1{font-family:var(--fd);font-size:clamp(2.8rem,8vw,5rem);font-weight:900;line-height:1.1;color:var(--text);letter-spacing:.02em;margin-bottom:20px;animation:glitchIn .7s ease both;}
+.hero h1 .gradient{background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1rem;color:var(--muted);letter-spacing:.02em;margin-bottom:40px;animation:fadeUp .8s .15s ease both;line-height:1.8;}
+.hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .3s ease both;}
+@keyframes glitchIn{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ========== BUTTONS ========== */
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--cyan),var(--cyan-dark));color:#0a0e1a;text-decoration:none;padding:16px 36px;border-radius:8px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;transition:box-shadow .3s,transform .2s;position:relative;overflow:hidden;}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-100%);transition:transform .5s;}
+.btn-primary:hover::before{transform:translateX(100%);}
+.btn-primary:hover{box-shadow:0 0 35px rgba(0,212,255,.4);transform:translateY(-2px);}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--cyan);color:var(--cyan);text-decoration:none;padding:14px 34px;border-radius:8px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:transparent;cursor:pointer;transition:background .3s,box-shadow .3s;}
+.btn-outline:hover{background:rgba(0,212,255,.1);box-shadow:0 0 25px rgba(0,212,255,.2);}
+
+/* ========== SECTIONS ========== */
+section{padding:100px 48px;position:relative;z-index:3;}
+.sec-label{font-size:.64rem;letter-spacing:.4em;text-transform:uppercase;color:var(--cyan);text-align:center;margin-bottom:10px;font-weight:600;}
+.sec-title{font-family:var(--fd);font-size:clamp(2rem,5vw,3rem);font-weight:700;text-align:center;color:var(--text);margin-bottom:60px;letter-spacing:.04em;}
+.sec-title span{color:var(--green);}
+
+/* ========== SERVICIOS ========== */
+.servicios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto;}
+.servicio-card{background:var(--card);border:1px solid rgba(0,212,255,.15);border-radius:var(--r);padding:40px 32px;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden;}
+.servicio-card::before{content:'';position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;background:linear-gradient(135deg,var(--cyan),var(--green));border-radius:var(--r);opacity:0;transition:opacity .3s;z-index:-1;}
+.servicio-card:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 10px 40px rgba(0,212,255,.2);}
+.servicio-card:hover::before{opacity:1;}
+.servicio-icon{width:60px;height:60px;border-radius:12px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:1.8rem;}
+.servicio-card h3{font-family:var(--fd);font-size:1.15rem;color:var(--text);margin-bottom:12px;font-weight:700;letter-spacing:.04em;}
+.servicio-card p{font-size:.8rem;color:var(--muted);line-height:1.7;}
+
+/* ========== PORTAFOLIO ========== */
+.portafolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1200px;margin:0 auto;}
+.proyecto-card{background:var(--card);border:1px solid rgba(0,212,255,.12);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;cursor:pointer;}
+.proyecto-card:hover{transform:translateY(-8px);box-shadow:0 12px 45px rgba(0,212,255,.25);border-color:rgba(0,212,255,.35);}
+.proyecto-img{height:220px;background:linear-gradient(135deg,#1a2235,#0f1420);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.proyecto-img::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,212,255,.08) 0%,transparent 60%);}
+.proyecto-img-icon{font-size:3rem;position:relative;z-index:2;}
+.proyecto-tag{position:absolute;top:16px;right:16px;background:var(--cyan);color:#0a0e1a;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:20px;font-weight:700;z-index:3;}
+.proyecto-body{padding:28px;}
+.proyecto-body h3{font-family:var(--fd);font-size:1.05rem;color:var(--text);margin-bottom:8px;font-weight:700;}
+.proyecto-body p{font-size:.76rem;color:var(--muted);margin-bottom:18px;line-height:1.6;}
+.proyecto-tech{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.tech-badge{background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);color:var(--cyan);font-size:.62rem;padding:4px 10px;border-radius:14px;letter-spacing:.08em;font-weight:600;}
+.btn-ver{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:.72rem;font-weight:600;text-decoration:none;letter-spacing:.06em;transition:gap .3s;}
+.btn-ver:hover{gap:12px;}
+
+/* ========== PRECIOS ========== */
+.precios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1050px;margin:0 auto;}
+.precio-card{background:var(--card);border:1px solid rgba(0,212,255,.12);border-radius:var(--r);padding:40px 32px;text-align:center;transition:border-color .3s,transform .3s;position:relative;}
+.precio-card:hover{border-color:rgba(0,212,255,.3);transform:translateY(-4px);}
+.precio-card.destacado{border-color:rgba(0,212,255,.4);box-shadow:0 0 30px rgba(0,212,255,.15);}
+.precio-card.destacado::after{content:'POPULAR';position:absolute;top:20px;right:-30px;background:var(--green);color:#0a0e1a;font-size:.58rem;letter-spacing:.2em;padding:4px 40px;transform:rotate(45deg);font-weight:700;}
+.precio-card h3{font-family:var(--fd);font-size:1.2rem;color:var(--text);margin-bottom:12px;font-weight:700;letter-spacing:.06em;}
+.precio-amount{font-family:var(--fd);font-size:2.8rem;color:var(--cyan);font-weight:900;margin-bottom:8px;}
+.precio-amount sup{font-size:1.2rem;}
+.precio-period{font-size:.7rem;color:var(--dim);margin-bottom:28px;letter-spacing:.1em;text-transform:uppercase;}
+.precio-features{list-style:none;margin-bottom:32px;text-align:left;}
+.precio-features li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:12px;}
+.precio-features li::before{content:'✓';color:var(--green);font-weight:700;font-size:1rem;}
+
+/* ========== PROCESO ========== */
+.proceso-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;margin:0 auto;}
+.step-card{background:var(--card);border:1px solid rgba(0,212,255,.12);border-radius:var(--r);padding:32px 24px;text-align:center;position:relative;}
+.step-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--green));color:#0a0e1a;font-family:var(--fd);font-size:1.2rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.step-card h4{font-family:var(--fd);font-size:.95rem;color:var(--text);margin-bottom:10px;font-weight:700;}
+.step-card p{font-size:.74rem;color:var(--muted);line-height:1.6;}
+
+/* ========== CTA SECTION ========== */
+.cta-section{background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(0,255,136,.06));border-top:1px solid rgba(0,212,255,.15);border-bottom:1px solid rgba(0,212,255,.15);text-align:center;padding:80px 48px;}
+.cta-section h2{font-family:var(--fd);font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:18px;font-weight:700;}
+.cta-section p{font-size:.9rem;color:var(--muted);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;}
+
+/* ========== FOOTER ========== */
+footer{background:var(--bg2);border-top:1px solid rgba(0,212,255,.1);padding:60px 48px 30px;text-align:center;}
+.footer-logo{font-family:var(--fd);font-size:1.4rem;color:var(--cyan);margin-bottom:16px;font-weight:700;letter-spacing:.1em;}
+.footer-links{display:flex;justify-content:center;gap:32px;margin-bottom:24px;flex-wrap:wrap;}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.76rem;transition:color .3s;letter-spacing:.06em;}
+.footer-links a:hover{color:var(--cyan);}
+.footer-copy{font-size:.7rem;color:var(--dim);}
+
+/* ========== WHATSAPP FLOAT ========== */
+.whatsapp-float{position:fixed;bottom:30px;right:30px;z-index:200;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#25d366,#1ea952);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 25px rgba(37,211,102,.4);cursor:pointer;transition:transform .3s,box-shadow .3s;animation:bounce 2.5s infinite;}
+.whatsapp-float:hover{transform:scale(1.1);box-shadow:0 6px 35px rgba(37,211,102,.6);}
+.whatsapp-float svg{width:34px;height:34px;fill:#fff;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:1000px){
+  .servicios-grid{grid-template-columns:1fr;}
+  .portafolio-grid{grid-template-columns:1fr 1fr;}
+  .precios-grid{grid-template-columns:1fr;}
+  .proceso-steps{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:700px){
+  nav{padding:16px 24px;}
+  .nav-links{gap:18px;}
+  .nav-links a{font-size:.65rem;}
+  section{padding:70px 24px;}
+  .hero{padding:90px 24px 70px;}
+  .portafolio-grid{grid-template-columns:1fr;}
+  .proceso-steps{grid-template-columns:1fr;}
+  .whatsapp-float{bottom:24px;right:24px;width:58px;height:58px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">MC</div>
+    <div class="nav-logo-text">MC WEB</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Desarrollo Web Profesional</div>
+    <h1>Páginas web para <span class="gradient">emprendimientos</span></h1>
+    <p class="hero-sub">Creamos sitios web modernos y funcionales que impulsan tu negocio. Sin complicaciones técnicas, con integración directa a WhatsApp y Mercado Pago. Ideal para emprendedores que quieren crecer online.</p>
+    <div class="hero-cta">
+      <a href="https://wa.me/5491138277892?text=Hola!%20Quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" class="btn-primary">💬 Consultar Proyecto</a>
+      <a href="#portafolio" class="btn-outline">Ver Trabajos</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="sec-label">Lo que ofrezco</div>
+  <h2 class="sec-title">Servicios <span>Web</span></h2>
+  <div class="servicios-grid">
+    
+    <div class="servicio-card">
+      <div class="servicio-icon">🎨</div>
+      <h3>Diseño Web</h3>
+      <p>Diseños modernos y atractivos, adaptados a tu marca. Responsive, funcional y profesional.</p>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">💼</div>
+      <h3>Landing Pages</h3>
+      <p>Páginas de aterrizaje optimizadas para convertir visitas en clientes. Perfectas para campañas.</p>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">🛒</div>
+      <h3>E-commerce Básico</h3>
+      <p>Catálogo de productos con integración a WhatsApp y Mercado Pago. Sin costos mensuales.</p>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">📱</div>
+      <h3>Integración WhatsApp</h3>
+      <p>Tus clientes contactan directo por WhatsApp. Botón flotante y mensajes prellenados.</p>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">💳</div>
+      <h3>Mercado Pago</h3>
+      <p>Links de pago directo a Mercado Pago. Tus clientes pagan fácil y seguro.</p>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">🔧</div>
+      <h3>Mantenimiento</h3>
+      <p>Actualizaciones, cambios de texto, imágenes y precios. Soporte continuo.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section id="portafolio" style="background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%);">
+  <div class="sec-label">Trabajos Realizados</div>
+  <h2 class="sec-title">Mi <span>Portafolio</span></h2>
+  <div class="portafolio-grid">
+    
+    <div class="proyecto-card">
+      <div class="proyecto-img">
+        <div class="proyecto-img-icon">💅</div>
+        <div class="proyecto-tag">BELLEZA</div>
+      </div>
+      <div class="proyecto-body">
+        <h3>LUMIÈRE Studio</h3>
+        <p>Landing page para salón de belleza con sistema de reserva de turnos, galería, precios y testimonios.</p>
+        <div class="proyecto-tech">
+          <span class="tech-badge">Turnos</span>
+          <span class="tech-badge">Responsive</span>
+          <span class="tech-badge">Formularios</span>
+        </div>
+        <a href="https://marcoscardozo12.github.io/lumiere-studio/" target="_blank" class="btn-ver">Ver proyecto →</a>
+      </div>
+    </div>
+
+    <div class="proyecto-card">
+      <div class="proyecto-img">
+        <div class="proyecto-img-icon">⛪</div>
+        <div class="proyecto-tag">IGLESIA</div>
+      </div>
+      <div class="proyecto-body">
+        <h3>Tiempo de Victoria</h3>
+        <p>Sitio web institucional con horarios, sucursales, transmisiones en vivo, grupos celulares y sistema de ofrendas.</p>
+        <div class="proyecto-tech">
+          <span class="tech-badge">YouTube</span>
+          <span class="tech-badge">Google Maps</span>
+          <span class="tech-badge">Redes</span>
+        </div>
+        <a href="https://marcoscardozo12.github.io/igle-tdv/" target="_blank" class="btn-ver">Ver proyecto →</a>
+      </div>
+    </div>
+
+    <div class="proyecto-card">
+      <div class="proyecto-img">
+        <div class="proyecto-img-icon">💪</div>
+        <div class="proyecto-tag">FITNESS</div>
+      </div>
+      <div class="proyecto-body">
+        <h3>JDD Fitness</h3>
+        <p>E-commerce de suplementos deportivos con catálogo, combos, planes de entrenamiento y FAQ interactivo.</p>
+        <div class="proyecto-tech">
+          <span class="tech-badge">WhatsApp</span>
+          <span class="tech-badge">Catálogo</span>
+          <span class="tech-badge">FAQ</span>
+        </div>
+        <a href="https://jddfitness.netlify.app/" target="_blank" class="btn-ver">Ver proyecto →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="sec-label">Inversión</div>
+  <h2 class="sec-title">Planes y <span>Precios</span></h2>
+  <div class="precios-grid">
+    
+    <div class="precio-card">
+      <h3>BÁSICO</h3>
+      <div class="precio-amount"><sup>$</sup>20.000</div>
+      <div class="precio-period">pago único</div>
+      <ul class="precio-features">
+        <li>1 página (Landing Page)</li>
+        <li>Hasta 5 secciones</li>
+        <li>Responsive (móvil)</li>
+        <li>Integración WhatsApp</li>
+        <li>Formulario de contacto</li>
+        <li>1 revisión incluida</li>
+      </ul>
+      <a href="https://wa.me/5491138277892?text=Hola!%20Me%20interesa%20el%20plan%20B%C3%81SICO" target="_blank" class="btn-outline">Consultar</a>
+    </div>
+
+    <div class="precio-card destacado">
+      <h3>ESTÁNDAR</h3>
+      <div class="precio-amount"><sup>$</sup>40.000</div>
+      <div class="precio-period">pago único</div>
+      <ul class="precio-features">
+        <li>Página completa (multi-sección)</li>
+        <li>Diseño personalizado</li>
+        <li>Catálogo de productos</li>
+        <li>WhatsApp + Mercado Pago</li>
+        <li>Google Maps integrado</li>
+        <li>2 revisiones incluidas</li>
+        <li>Soporte 30 días</li>
+      </ul>
+      <a href="https://wa.me/5491138277892?text=Hola!%20Me%20interesa%20el%20plan%20EST%C3%81NDAR" target="_blank" class="btn-primary">Consultar</a>
+    </div>
+
+    <div class="precio-card">
+      <h3>PREMIUM</h3>
+      <div class="precio-amount"><sup>$</sup>60.000</div>
+      <div class="precio-period">pago único</div>
+      <ul class="precio-features">
+        <li>Todo lo del Estándar</li>
+        <li>Sistema de turnos/reservas</li>
+        <li>Galería de trabajos</li>
+        <li>Blog o noticias</li>
+        <li>Integraciones avanzadas</li>
+        <li>Revisiones ilimitadas</li>
+        <li>Soporte 90 días</li>
+      </ul>
+      <a href="https://wa.me/5491138277892?text=Hola!%20Me%20interesa%20el%20plan%20PREMIUM" target="_blank" class="btn-outline">Consultar</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" style="background:var(--bg2);">
+  <div class="sec-label">Cómo trabajamos</div>
+  <h2 class="sec-title">Proceso <span>Simple</span></h2>
+  <div class="proceso-steps">
+    
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h4>CONSULTA</h4>
+      <p>Hablamos por WhatsApp sobre tu proyecto, objetivos y presupuesto.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h4>DISEÑO</h4>
+      <p>Creo el diseño y estructura de tu sitio en base a tu marca.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h4>DESARROLLO</h4>
+      <p>Programo la página con todas las funcionalidades acordadas.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <h4>ENTREGA</h4>
+      <p>Publico tu sitio y te enseño a gestionarlo. ¡Listo para vender!</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>¿Listo para llevar tu negocio online?</h2>
+  <p>Empecemos a trabajar en tu proyecto hoy mismo. Te respondo en menos de 24 horas.</p>
+  <a href="https://wa.me/5491138277892?text=Hola!%20Quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" class="btn-primary">💬 Hablemos por WhatsApp</a>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div class="footer-logo">MC WEB</div>
+  <div class="footer-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#portafolio">Portafolio</a>
+    <a href="#precios">Precios</a>
+    <a href="mailto:natanael.mcardozo1@gmail.com">natanael.mcardozo1@gmail.com</a>
+  </div>
+  <p class="footer-copy">© 2026 MC Web — Desarrollo Web Profesional. Estudiante de Ingeniería en Sistemas | Desarrollador Front-end</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5491138277892?text=Hola!%20Quiero%20consultar%20sobre%20desarrollo%20web" target="_blank" class="whatsapp-float">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if(href && href !== '#') {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  });
+});
+
+// Intersection Observer for cards
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.servicio-card, .proyecto-card, .precio-card, .step-card').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(25px)';
+  el.style.transition = `opacity .5s ease ${i % 3 * 0.1}s, transform .5s ease ${i % 3 * 0.1}s`;
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
